@@ -1,0 +1,32 @@
+{
+  "title": "Keep cohort sizes constant",
+  "note": "Keep the original split of 10 new and 90 returning cases while retaining the later success rates of 20% and 90%. The total rises from 73% to 83% with no reversal.",
+  "input": {
+    "groups": [
+      {
+        "name": "New",
+        "n0": 10,
+        "yes0": 1,
+        "n1": 10,
+        "yes1": 2
+      },
+      {
+        "name": "Returning",
+        "n0": 90,
+        "yes0": 72,
+        "n1": 90,
+        "yes1": 81
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "before": 0.73,
+      "after": 0.83,
+      "change": 0.09999999999999998,
+      "reversal": false,
+      "residual": 0
+    }
+  ]
+}

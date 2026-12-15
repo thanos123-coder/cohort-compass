@@ -1,0 +1,32 @@
+{
+  "name": "Cohort Compass",
+  "slug": "cohort-compass",
+  "job": "Separate shifts in group composition from changes inside groups when a headline rate jumps.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A product analyst finds that every established cohort improved yet the overall success rate fell. A large rise in the lower-rate group may explain the reversal.",
+  "tables": {
+    "groups": "name is a unique cohort, n0 and n1 are total cases before and after, yes0 and yes1 are successes in the same periods. Zero cases means absent."
+  },
+  "method": "Compute both population rates. For shared groups multiply rate change by average share and share change by average rate. Attribute entering and departing groups to a separate term. Check the summed contributions against the observed change and flag strict direction reversals.",
+  "handoff": "Inspect contribution points by cohort and the reconciliation residual. Test a stable-population scenario before briefing the product team.",
+  "limits": "Shares depend on the supplied denominator. Groups must partition cases. This descriptive comparison does not establish cause or statistical significance.",
+  "checks": "Unchanged shares give zero composition effect. A new group contributes its final weighted rate. Empty populations are rejected.",
+  "pilot": "Ask analysts to reproduce an old reversal and compare unexplained residuals and time spent with spreadsheet calculations.",
+  "review": {
+    "change": "The report names groups responsible for unobserved rates under each reference mix.",
+    "guide": "Use missingWeights to prioritize a group with high weight when deciding which observations to recover.",
+    "test": "If Returning is absent before, its rate is missing for the after and pooled mixes but carries zero weight in the original mix.",
+    "limit": "A missing rate is allowed to range from zero to one. The tool does not impute observations."
+  },
+  "upgrade": {
+    "table": "standardized",
+    "title": "Compare rates at a fixed mix",
+    "guide": "Pick the before, after or pooled group weights. Read the change interval and missing weight together. An uncertain direction means the unobserved rates can prevent a firm conclusion.",
+    "example": "The example falls from 0.73 to 0.27 overall. With a fixed pooled mix the rates rise from 0.45 to 0.55.",
+    "change": "Added fixed-composition comparisons and explicit bounds when a group has no observations in one period.",
+    "limit": "Intervals cover missing group rates only. They are not statistical confidence intervals."
+  },
+  "tip": "Compare each cohort’s share across periods before interpreting the total. A growing low-rate group can lower the aggregate while every shared cohort improves."
+}

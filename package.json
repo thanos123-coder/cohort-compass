@@ -1,0 +1,19 @@
+{
+  "name": "cohort-compass",
+  "version": "0.2.0",
+  "description": "Separate shifts in group composition from changes inside groups when a headline rate jumps.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "cohort-compass": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}
